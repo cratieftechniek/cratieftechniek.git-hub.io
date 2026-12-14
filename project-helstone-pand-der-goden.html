@@ -363,6 +363,23 @@ document.addEventListener("fullscreenchange", () => {
         document.getElementById("fsClose").style.display = "none";
     }
 });
+
+// Vegen op telefoon/tablet: naar links of rechts swipen voor de volgende/vorige foto
+(function () {
+    const box = document.querySelector(".slideshow-container");
+    if (!box) return;
+    let startX = null;
+    box.addEventListener("touchstart", e => { startX = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener("touchend", e => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        startX = null;
+        if (Math.abs(dx) > 40) {
+            e.preventDefault();
+            plusSlides(dx < 0 ? 1 : -1);
+        }
+    });
+})();
 </script>
 
 </body>
