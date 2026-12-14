@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helstone in Het Pand der Goden – Creatief Techniek</title>
+<meta name="description" content="3D-ontwerp voor de muziektheatervoorstelling Helstone in Het Pand der Goden van Mathieu Wijdeven en Theater Rotterdam (Oerol 2026).">
+
+<!-- SEO: Canonical URL -->
+<link rel="canonical" href="https://www.creatieftechniek.nl/project-helstone-pand-der-goden.html">
+
+<!-- SEO: Open Graph -->
+<meta property="og:title" content="Helstone in Het Pand der Goden – 3D-ontwerp">
+<meta property="og:description" content="3D-ontwerp door Creatief Techniek voor de muziektheatervoorstelling over de eerste Surinaamse opera.">
+<!-- Zodra er eigen foto's zijn: vervang helstone1.jpg door img/pand-der-goden/pandergoden1.jpg -->
+<meta property="og:image" content="https://www.creatieftechniek.nl/img/helstone/helstone1.jpg">
+<meta property="og:url" content="https://www.creatieftechniek.nl/project-helstone-pand-der-goden.html">
+<meta property="og:type" content="website">
+
+<!-- SEO: Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- SEO: Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Helstone in Het Pand der Goden – 3D-ontwerp",
+  "creator": {
+    "@type": "Person",
+    "name": "Gertjan Ruigrok"
+  },
+  "dateCreated": "2026",
+  "url": "https://www.creatieftechniek.nl/project-helstone-pand-der-goden.html"
+}
+</script>
+
+<style>
+    :root { --accent: #f5d08a; }
+
+    body {
+        margin: 0;
+        background: #000;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        position: relative;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at top left, rgba(255,200,120,0.18), transparent 70%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* QUICKBAR (CSS blijft staan) */
+    .quickbar {
+        position: fixed;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 28px;
+        padding: 14px 26px;
+        background: rgba(0,0,0,0.55);
+        border: 1px solid rgba(255,200,120,0.25);
+        border-radius: 16px;
+        backdrop-filter: blur(6px);
+        z-index: 1200;
+    }
+
+    .quickbar a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: var(--accent);
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+    .quickbar img {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        opacity: 0.9;
+        transition: 0.2s;
+    }
+
+    .quickbar img:hover {
+        opacity: 1;
+        box-shadow: 0 0 12px rgba(255,200,120,0.6);
+    }
+
+    .wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 160px 20px 40px;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1, h2 { color: var(--accent); }
+    p { line-height: 1.6; }
+
+    /* SLIDESHOW */
+    .slideshow-container {
+        position: relative;
+        width: 100%;
+        height: 600px;
+        overflow: hidden;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.2);
+        cursor: pointer;
+        margin-top: 40px;
+        background: #000;
+    }
+
+    .slide { display: none; width: 100%; height: 100%; }
+    .slide img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #000;
+    }
+
+    .prev, .next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 16px;
+        background: rgba(0,0,0,0.4);
+        border-radius: 6px;
+        font-size: 26px;
+        color: var(--accent);
+        cursor: pointer;
+        user-select: none;
+        z-index: 10;
+    }
+
+    .prev:hover, .next:hover { background: rgba(255,200,120,0.2); }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    .dots { text-align: center; margin-top: 12px; }
+    .dot {
+        cursor: pointer;
+        height: 12px;
+        width: 12px;
+        margin: 0 4px;
+        background-color: #444;
+        border-radius: 50%;
+        display: inline-block;
+        transition: background-color 0.3s;
+    }
+    .active, .dot:hover { background-color: var(--accent); }
+
+    .fullscreen-close {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        font-size: 32px;
+        color: var(--accent);
+        background: rgba(0,0,0,0.6);
+        padding: 8px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        z-index: 9999;
+        display: none;
+    }
+
+    .video-container {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        margin-top: 20px;
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid rgba(255,255,255,0.2);
+    }
+    .video-container iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    .info-table { border-collapse: collapse; margin-top: 10px; }
+    .info-table td { padding: 4px 16px 4px 0; vertical-align: top; }
+    .info-table td:first-child { color: var(--accent); white-space: nowrap; }
+
+    .placeholder {
+        margin-top: 20px;
+        padding: 40px 20px;
+        text-align: center;
+        border: 1px dashed rgba(255,200,120,0.4);
+        border-radius: 10px;
+        color: #bbb;
+    }
+
+    @media (max-width: 600px) {
+        .quickbar { gap: 10px; padding: 8px 12px; }
+        .quickbar img { width: 34px; height: 34px; }
+        .wrapper { padding: 130px 15px 40px; }
+        .slideshow-container { height: 380px; }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- QUICKBAR WORDT AUTOMATISCH INGEVOEGD -->
+<div id="quickbar-container"></div>
+
+<script>
+fetch("quickbar.html")
+    .then(r => r.text())
+    .then(html => {
+        document.getElementById("quickbar-container").innerHTML = html;
+    });
+</script>
+
+<div class="wrapper">
+
+<h1>Helstone in Het Pand der Goden</h1>
+
+<p>
+    <strong>Helstone in Het Pand der Goden</strong> is een documentaire muziektheatervoorstelling van theatermaker
+    <strong>Mathieu Wijdeven</strong> en <strong>Theater Rotterdam</strong>. De voorstelling gaat over
+    <em>Het Pand der Goden</em>, de eerste Surinaamse opera, geschreven door componist
+    <strong>Johannes Nicolaas Helstone</strong> (1853–1927). Na de première verdween de opera in de kast;
+    pas 118 jaar later klonk hij weer. Mathieu, wiens betovergrootvader G.G.T. Rustwijk het oorspronkelijke decor ontwierp,
+    vertelt het verhaal samen met operazanger Frank Dolphin Wong en pianist Djuwa Mroivili.
+</p>
+
+<p>
+    De voorstelling volgt op de installatie <a href="project-miniatuur-theater-m8-helstone.html" style="color: var(--accent);">M8: Helstone</a>,
+    waarvoor ik eerder een miniatuurtheater mee realiseerde.
+</p>
+
+<h2>Mijn bijdrage: 3D-ontwerp</h2>
+<!-- TODO Gert: beschrijf hier wat je precies gemaakt hebt (bijv. 3D-beelden van het decor, projecties, modellen) -->
+<p>
+    Voor deze voorstelling verzorgde ik het <strong>3D-ontwerp</strong>. Samen met Mathieu vertaalde ik
+    het historische decor en de wereld van de opera naar 3D-beelden die in de voorstelling een rol spelen.
+</p>
+
+<h2>Speellijst</h2>
+<table class="info-table">
+    <tr><td>Première</td><td>13 juni 2026, Oerol (Terschelling)</td></tr>
+    <tr><td>Tournee</td><td>o.a. Theaterfestival Boulevard ('s-Hertogenbosch), Theater Rotterdam en Bijlmer Parktheater</td></tr>
+    <tr><td>Productie</td><td>Theater Rotterdam / Mathieu Wijdeven</td></tr>
+</table>
+
+<h2>Team</h2>
+<ul>
+    <li><strong>Mathieu Wijdeven</strong> – regie, concept, tekst, scenografie & spel</li>
+    <li><strong>Frank Dolphin Wong</strong> – zang</li>
+    <li><strong>Djuwa Mroivili</strong> – piano & zang</li>
+    <li><strong>Lisenka Heijboer Castañón</strong> – co-regie</li>
+    <li><strong>Scott Robin Jun</strong> – co-scenografie & lichtontwerp</li>
+    <li><strong>Peter Leeuwenburgh</strong> – technisch producent</li>
+    <li><strong>Gertjan Ruigrok</strong> – 3D-ontwerp</li>
+</ul>
+
+<h2>Trailer</h2>
+<div class="video-container">
+    <iframe src="https://www.youtube-nocookie.com/embed/TdoLiOgvA0w"
+            title="Trailer Helstone in Het Pand der Goden"
+            loading="lazy"
+            allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
+            allowfullscreen></iframe>
+</div>
+
+<h2>Foto’s</h2>
+
+<!--
+    FOTO'S TOEVOEGEN:
+    1. Zet de foto's in de map img/pand-der-goden/ (pandergoden1.jpg, pandergoden2.jpg, ...).
+    2. Haal hieronder de &lt;!-- en --&gt; weg rond de slideshow, en verwijder het "placeholder"-blok.
+    3. Zet per foto een regel <div class="slide">...</div> en een <span class="dot"...> erbij.
+    Gebruik foto's van anderen alleen met toestemming en zet de fotograaf erbij.
+-->
+<div class="placeholder">Foto’s volgen binnenkort.</div>
+
+<div id="fsClose" class="fullscreen-close" onclick="closeFullscreen()">✕</div>
+<!--
+<div class="slideshow-container" onclick="openFullscreen(this)">
+    <div class="slide"><img src="img/pand-der-goden/pandergoden1.jpg" alt="Helstone in Het Pand der Goden"></div>
+    <div class="slide"><img src="img/pand-der-goden/pandergoden2.jpg" alt="Helstone in Het Pand der Goden"></div>
+
+    <a class="prev" onclick="event.stopPropagation(); plusSlides(-1)">❮</a>
+    <a class="next" onclick="event.stopPropagation(); plusSlides(1)">❯</a>
+</div>
+<div class="dots">
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+</div>
+-->
+
+</div>
+
+<script>
+let slideIndex = 1;
+let autoPlay = true;
+
+showSlides(slideIndex);
+
+function plusSlides(n) {
+    autoPlay = false;
+    showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+    autoPlay = false;
+    showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+    let slides = document.getElementsByClassName("slide");
+    let dots = document.getElementsByClassName("dot");
+    if (slides.length === 0) return;
+
+    if (n > slides.length) slideIndex = 1;
+    if (n < 1) slideIndex = slides.length;
+
+    for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+    for (let i = 0; i < dots.length; i++) dots[i].className = dots[i].className.replace(" active", "");
+
+    slides[slideIndex - 1].style.display = "block";
+    dots[slideIndex - 1].className += " active";
+}
+
+setInterval(() => {
+    if (autoPlay) {
+        slideIndex++;
+        showSlides(slideIndex);
+    }
+}, 4000);
+
+function openFullscreen(elem) {
+    document.getElementById("fsClose").style.display = "block";
+    if (elem.requestFullscreen) elem.requestFullscreen();
+}
+
+function closeFullscreen() {
+    document.getElementById("fsClose").style.display = "none";
+    if (document.exitFullscreen) document.exitFullscreen();
+}
+
+document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement) {
+        document.getElementById("fsClose").style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>
