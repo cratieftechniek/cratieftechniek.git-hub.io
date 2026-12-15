@@ -174,9 +174,7 @@
         h2 { font-size: 20px; }
         p { font-size: 15px; }
     }
-    figure { margin: 40px 0 0; }
-    figure img { width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); display: block; }
-    figcaption { color: #bbb; font-size: 14px; margin-top: 8px; }
+    .caption { color: #bbb; font-size: 14px; text-align: center; margin: 10px 0 0; min-height: 1.2em; }
     .credits { color: #ccc; font-size: 15px; }
 </style>
 </head>
@@ -226,17 +224,85 @@ fetch("quickbar.html")
 
 <h2>Foto’s</h2>
 
-<figure>
-    <img src="img/sisterhood/sisterhood2.jpg" alt="De speelsters van Sisterhood in het donker, hun gezichten verlicht door de lichtgevende kastjes die ze als telefoon vasthouden">
-    <figcaption>De kastjes als telefoons op het toneel. Foto: Bete van Meeuwen</figcaption>
-</figure>
+<div id="fsClose" class="fullscreen-close" onclick="closeFullscreen()">✕</div>
 
-<figure>
-    <img src="img/sisterhood/sisterhood1.jpg" alt="Zes 3D-geprinte lichtgevende kastjes van TPU met hun laadkabels, klaar voor de voorstelling Sisterhood">
-    <figcaption>De kastjes aan de lader, klaar voor de voorstelling.</figcaption>
-</figure>
+<div class="slideshow-container" onclick="openFullscreen(this)">
+    <div class="slide" data-caption="De kastjes als telefoons op het toneel. Foto: Bete van Meeuwen"><img src="img/sisterhood/sisterhood2.jpg" alt="De speelsters van Sisterhood in het donker, hun gezichten verlicht door de lichtgevende kastjes"></div>
+    <div class="slide" data-caption="De telefoons onder de rode ring van het decor."><img src="img/sisterhood/sisterhood3.jpg" alt="De speelsters zitten op de rand van de rode ring en kijken naar hun lichtgevende telefoons"></div>
+    <div class="slide" data-caption="De kastjes aan de lader, klaar voor de voorstelling."><img src="img/sisterhood/sisterhood1.jpg" alt="Zes 3D-geprinte lichtgevende kastjes van TPU aan de lader"></div>
+    <div class="slide" data-caption="Sisterhood, Theater Rotterdam. Foto: Bete van Meeuwen"><img src="img/sisterhood/sisterhood4.jpg" alt="Vijf speelsters van Sisterhood lachen samen op het toneel"></div>
+    <div class="slide" data-caption="Het rode decor van Dennis Vanderbroeck. Foto: Bete van Meeuwen"><img src="img/sisterhood/sisterhood5.jpg" alt="Twee speelsters zitten op de rand van het rode decor"></div>
+
+    <a class="prev" onclick="event.stopPropagation(); plusSlides(-1)">❮</a>
+    <a class="next" onclick="event.stopPropagation(); plusSlides(1)">❯</a>
+</div>
+
+<p id="caption" class="caption"></p>
+
+<div class="dots">
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+    <span class="dot" onclick="currentSlide(4)"></span>
+    <span class="dot" onclick="currentSlide(5)"></span>
+</div>
 
 </div>
+
+<script>
+let slideIndex = 1;
+let autoPlay = true;
+
+showSlides(slideIndex);
+
+function plusSlides(n) {
+    autoPlay = false;
+    showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+    autoPlay = false;
+    showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+    let slides = document.getElementsByClassName("slide");
+    let dots = document.getElementsByClassName("dot");
+
+    if (n > slides.length) slideIndex = 1;
+    if (n < 1) slideIndex = slides.length;
+
+    for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+    for (let i = 0; i < dots.length; i++) dots[i].className = dots[i].className.replace(" active", "");
+
+    slides[slideIndex - 1].style.display = "block";
+    dots[slideIndex - 1].className += " active";
+    document.getElementById("caption").textContent = slides[slideIndex - 1].dataset.caption;
+}
+
+setInterval(() => {
+    if (autoPlay) {
+        slideIndex++;
+        showSlides(slideIndex);
+    }
+}, 4000);
+
+function openFullscreen(elem) {
+    document.getElementById("fsClose").style.display = "block";
+    if (elem.requestFullscreen) elem.requestFullscreen();
+}
+
+function closeFullscreen() {
+    document.getElementById("fsClose").style.display = "none";
+    if (document.exitFullscreen) document.exitFullscreen();
+}
+
+document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement) {
+        document.getElementById("fsClose").style.display = "none";
+    }
+});
+</script>
 
 </body>
 </html>
