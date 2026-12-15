@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lichtgevende telefoons voor Sisterhood – Creatief Techniek</title>
+<meta name="description" content="Zes lichtgevende kastjes van 3D-geprint TPU, gebruikt als telefoons in Sisterhood van Theater Rotterdam (regie Romana Vrede, 2026).">
+
+<!-- SEO: Canonical URL -->
+<link rel="canonical" href="https://www.creatieftechniek.nl/project-sisterhood.html">
+
+<!-- SEO: Open Graph -->
+<meta property="og:title" content="Lichtgevende telefoons voor Sisterhood – Creatief Techniek">
+<meta property="og:description" content="Zes lichtgevende kastjes van 3D-geprint TPU, gebruikt als telefoons in Sisterhood van Theater Rotterdam.">
+<meta property="og:image" content="https://www.creatieftechniek.nl/img/sisterhood/sisterhood2.jpg">
+<meta property="og:url" content="https://www.creatieftechniek.nl/project-sisterhood.html">
+<meta property="og:type" content="website">
+
+<!-- SEO: Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- SEO: Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Lichtgevende telefoons voor Sisterhood",
+  "creator": {
+    "@type": "Person",
+    "name": "Gertjan Ruigrok"
+  },
+  "url": "https://www.creatieftechniek.nl/project-sisterhood.html"
+}
+</script>
+
+<style>
+    :root { --accent: #f5d08a; }
+
+    body {
+        margin: 0;
+        background: #000;
+        color: #fff;
+        font-family: Arial, sans-serif;
+        position: relative;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle at top left, rgba(255,200,120,0.18), transparent 70%);
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    /* QUICKBAR */
+    .quickbar {
+        position: fixed;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 28px;
+        padding: 14px 26px;
+        background: rgba(0,0,0,0.55);
+        border: 1px solid rgba(255,200,120,0.25);
+        border-radius: 16px;
+        backdrop-filter: blur(6px);
+        z-index: 1200;
+    }
+
+    .quickbar a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        color: var(--accent);
+        font-size: 15px;
+        font-weight: bold;
+    }
+
+    .quickbar img {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        opacity: 0.9;
+        transition: 0.2s;
+    }
+
+    .quickbar img:hover {
+        opacity: 1;
+        box-shadow: 0 0 12px rgba(255,200,120,0.6);
+    }
+
+    .wrapper {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 160px 20px 40px;
+        position: relative;
+        z-index: 2;
+    }
+
+    h1 { color: var(--accent); margin-bottom: 20px; }
+    h2 { color: var(--accent); margin-top: 30px; }
+    p { line-height: 1.6; }
+
+    /* Slideshow */
+    .slideshow-container {
+        position: relative;
+        width: 100%;
+        height: 600px;
+        overflow: hidden;
+        border-radius: 10px;
+        border: 1px solid rgba(255,255,255,0.2);
+        cursor: pointer;
+        margin-top: 40px;
+        background: #000;
+    }
+
+    .slide { display: none; width: 100%; height: 100%; }
+    .slide img { width: 100%; height: 100%; object-fit: contain; background: #000; }
+
+    .prev, .next {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 16px;
+        background: rgba(0,0,0,0.4);
+        border-radius: 6px;
+        font-size: 26px;
+        color: var(--accent);
+        cursor: pointer;
+        user-select: none;
+        z-index: 10;
+    }
+
+    .prev:hover, .next:hover { background: rgba(255,200,120,0.2); }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    .dots { text-align: center; margin-top: 12px; }
+    .dot {
+        cursor: pointer;
+        height: 12px;
+        width: 12px;
+        margin: 0 4px;
+        background-color: #444;
+        border-radius: 50%;
+        display: inline-block;
+        transition: background-color 0.3s;
+    }
+    .active, .dot:hover { background-color: var(--accent); }
+
+    .fullscreen-close {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        font-size: 32px;
+        color: var(--accent);
+        background: rgba(0,0,0,0.6);
+        padding: 8px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        z-index: 9999;
+        display: none;
+    }
+
+    @media (max-width: 900px) { .slideshow-container { height: 450px; } }
+    @media (max-width: 600px) {
+        .slideshow-container { height: 300px; }
+        .prev, .next { font-size: 18px; padding: 10px; }
+        .fullscreen-close { font-size: 26px; padding: 6px 10px; }
+        h1 { font-size: 26px; }
+        h2 { font-size: 20px; }
+        p { font-size: 15px; }
+    }
+    .caption { color: #bbb; font-size: 14px; text-align: center; margin: 10px 0 0; min-height: 1.2em; }
+    .credits { color: #ccc; font-size: 15px; }
+</style>
+</head>
+
+<body>
+
+<!-- QUICKBAR WORDT AUTOMATISCH INGEVOEGD -->
+<div id="quickbar-container"></div>
+
+<script>
+fetch("quickbar.html")
+    .then(r => r.text())
+    .then(html => {
+        document.getElementById("quickbar-container").innerHTML = html;
+    });
+</script>
+
+<div class="wrapper">
+
+<h1>Lichtgevende telefoons voor Sisterhood</h1>
+
+<p>
+    Voor <strong>Sisterhood</strong> van Theater Rotterdam, in regie van Romana Vrede, maakte ik
+    <strong>zes lichtgevende kastjes</strong> van 3D-geprint TPU.
+</p>
+
+<p>
+    Op het toneel zijn het de telefoons van de vrouwen. In het donker kijken ze naar hun scherm,
+    en het licht van het kastje is het enige licht op hun gezicht. Met de knopjes op de zijkant kan de kleur van elk kastje worden veranderd, zodat elke speelster haar eigen kleur licht kan krijgen.
+</p>
+
+<p>
+    Ik koos voor <strong>TPU</strong> omdat dit materiaal tegen een stootje kan en prettig in de hand ligt.
+    In de kastjes zitten uitsparingen voor die knopjes.
+</p>
+
+<h2>Over de voorstelling</h2>
+
+<p>
+    Sisterhood gaat over zeven vrouwen op één bruiloft: een avond vol humor, ongemakkelijke gesprekken en confrontaties.
+    De voorstelling ging op 8 maart 2026 in première in de Rotterdamse Schouwburg.
+</p>
+
+<p class="credits">
+    Tekst: Simone Zeefuik · Regie: Romana Vrede · Decor: Dennis Vanderbroeck · Licht: Tim van 't Hof
+</p>
+
+<h2>Foto’s</h2>
+
+<div id="fsClose" class="fullscreen-close" onclick="closeFullscreen()">✕</div>
+
+<div class="slideshow-container" onclick="openFullscreen(this)">
+    <div class="slide" data-caption="De kastjes als telefoons op het toneel. Foto: Bete van Meeuwen"><img src="img/sisterhood/sisterhood2.jpg" alt="De speelsters van Sisterhood in het donker, hun gezichten verlicht door de lichtgevende kastjes"></div>
+    <div class="slide" data-caption="De telefoons onder de rode ring van het decor."><img src="img/sisterhood/sisterhood3.jpg" alt="De speelsters zitten op de rand van de rode ring en kijken naar hun lichtgevende telefoons"></div>
+    <div class="slide" data-caption="De kastjes aan de lader, klaar voor de voorstelling."><img src="img/sisterhood/sisterhood1.jpg" alt="Zes 3D-geprinte lichtgevende kastjes van TPU aan de lader"></div>
+    <div class="slide" data-caption="Sisterhood, Theater Rotterdam. Foto: Bete van Meeuwen"><img src="img/sisterhood/sisterhood4.jpg" alt="Vijf speelsters van Sisterhood lachen samen op het toneel"></div>
+    <div class="slide" data-caption="Het rode decor van Dennis Vanderbroeck. Foto: Bete van Meeuwen"><img src="img/sisterhood/sisterhood5.jpg" alt="Twee speelsters zitten op de rand van het rode decor"></div>
+
+    <a class="prev" onclick="event.stopPropagation(); plusSlides(-1)">❮</a>
+    <a class="next" onclick="event.stopPropagation(); plusSlides(1)">❯</a>
+</div>
+
+<p id="caption" class="caption"></p>
+
+<div class="dots">
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+    <span class="dot" onclick="currentSlide(4)"></span>
+    <span class="dot" onclick="currentSlide(5)"></span>
+</div>
+
+</div>
+
+<script>
+let slideIndex = 1;
+let autoPlay = true;
+
+showSlides(slideIndex);
+
+function plusSlides(n) {
+    autoPlay = false;
+    showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+    autoPlay = false;
+    showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+    let slides = document.getElementsByClassName("slide");
+    let dots = document.getElementsByClassName("dot");
+
+    if (n > slides.length) slideIndex = 1;
+    if (n < 1) slideIndex = slides.length;
+
+    for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+    for (let i = 0; i < dots.length; i++) dots[i].className = dots[i].className.replace(" active", "");
+
+    slides[slideIndex - 1].style.display = "block";
+    dots[slideIndex - 1].className += " active";
+    document.getElementById("caption").textContent = slides[slideIndex - 1].dataset.caption;
+}
+
+setInterval(() => {
+    if (autoPlay) {
+        slideIndex++;
+        showSlides(slideIndex);
+    }
+}, 4000);
+
+function openFullscreen(elem) {
+    document.getElementById("fsClose").style.display = "block";
+    if (elem.requestFullscreen) elem.requestFullscreen();
+}
+
+function closeFullscreen() {
+    document.getElementById("fsClose").style.display = "none";
+    if (document.exitFullscreen) document.exitFullscreen();
+}
+
+document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement) {
+        document.getElementById("fsClose").style.display = "none";
+    }
+});
+</script>
+
+</body>
+</html>
