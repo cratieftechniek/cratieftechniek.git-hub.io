@@ -330,7 +330,7 @@ fetch("quickbar.html")
 
 <script>
 /* --- Prijsinstellingen: hier pas je de prijzen aan --- */
-const startPrice = 15.00;           /* startkosten per stuk */
+const startPrice = 15.00;           /* startkosten per deel, inclusief btw */
 const hourPrice = 3.50;             /* per geschat printuur */
 const materialPricing = {
     PLA:  { pricePerCM3: 0.09, timeFactor: 1, hint: "Stevig en strak, voor modellen en decoratie. Kan niet goed tegen warmte." },
@@ -435,14 +435,14 @@ function update() {
     if (!validQty) { $("output").textContent = "Vul bij aantal een heel getal in van 1 of meer."; return; }
 
     const hours = hoursFor(model, mat);
-    const total = (startPrice + model.cm3 * materialPricing[mat].pricePerCM3 + hours * hourPrice) * qty;
+    const parts = partsFor(model.size);
+    const total = (startPrice * parts + model.cm3 * materialPricing[mat].pricePerCM3 + hours * hourPrice) * qty;
     const timeText = (hours < 1 ? "minder dan 1 uur" : `ongeveer ${Math.round(hours)} uur`) + (qty > 1 ? " per stuk" : "");
     const discount = (discounts.find(d => qty >= d[0]) || [0, 0])[1];
     const final = total * (1 - discount);
     const size = model.size.map(n => num(n, n < 10 ? 1 : 0)).join(" × ") + " mm";
-    const parts = partsFor(model.size);
 
-    let html = `Richtprijs${qty > 1 ? ` voor ${qty} stuks` : ""}<div class="price">${euro(final)}</div>`;
+    let html = `Richtprijs${qty > 1 ? ` voor ${qty} stuks` : ""}<div class="price">${euro(final)}</div><span class="hint">Inclusief btw</span><br>`;
     if (discount) html += `<span class="old-price">${euro(total)}</span> <span class="discount">${Math.round(discount * 100)}% korting</span><br>`;
     html += `<span class="hint">Afmetingen: ${size}<br>Volume: ${num(model.cm3, 1)} cm³<br>Geschatte printtijd: ${timeText}</span>`;
     if (parts > 1) html += `<div class="parts"><strong>Groot model? Geen probleem.</strong> We printen dit in ongeveer ${parts} delen. Hoe we het opdelen en in elkaar zetten, en wat dat kost, bespreken we in de offerte.</div>`;
@@ -463,7 +463,7 @@ function update() {
         `Stevigheid: ${$("strength").value}`,
         `Vulling: ${$("infill").value}`,
         `Wanddikte: ${$("walls").value}`,
-        `Richtprijs op de website: ${euro(final)}`, "",
+        `Richtprijs op de website: ${euro(final)} inclusief btw`, "",
         `Toelichting: ${$("notes").value.trim() || "-"}`, "",
         "LET OP: voeg hier je STL-bestand toe als bijlage.", "",
         "Met vriendelijke groet,", ""
