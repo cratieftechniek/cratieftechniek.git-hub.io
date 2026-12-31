@@ -190,7 +190,7 @@ h2{margin:0;font-size:0}h2:not(:first-child){margin-top:70px}
     ['pointerdown','touchstart','wheel'].forEach(e=>st.addEventListener(e,()=>zelf=false,{passive:true}));
     p.querySelector('.l').onclick=()=>{zelf=false;ga(-1)};p.querySelector('.r').onclick=()=>{zelf=false;ga(1)};
     new IntersectionObserver(e=>zicht=e[0].isIntersecting,{threshold:.6}).observe(p.querySelector('.lijst'));
-    if(!rustig)setTimeout(()=>setInterval(()=>{if(zelf&&zicht&&!document.hidden)ga(1)},4500),k*700);
+    if(!rustig)setTimeout(()=>setInterval(()=>{if(zelf&&zicht&&!document.hidden)ga(1)},2800),k*700);
   });
   /* begin: eerste werk komt omhoog, daarna rustig wisselen tot iemand zelf bedient */
   if(!rustig&&location.hash!=='#vast'){t=-1;teken();setTimeout(()=>naar(0),500);setInterval(()=>{if(!aangeraakt&&!document.hidden&&scrollY<300&&!stand.matches(':hover'))volgende()},7000)}else teken();
