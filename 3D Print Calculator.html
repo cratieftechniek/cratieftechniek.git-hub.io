@@ -198,6 +198,7 @@ select option {
 .price { font-size: 2.2rem; font-weight: bold; color: var(--accent); line-height: 1.2; }
 .old-price { text-decoration: line-through; color: #bbb; }
 .discount { color: var(--accent); font-weight: bold; }
+.parts { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(245,208,138,0.35); }
 .warning { color: #ffb48a; margin-top: 8px; }
 [hidden] { display: none !important; }
 
@@ -340,7 +341,7 @@ const materialPricing = {
    Afgestemd op PrusaSlicer (laag 0,2 mm, 3 wanden). Snellere printer? Verlaag dan de uren. */
 const printTime = { wallCM: 0.12, infill: 0.20, hoursPerWallCM3: 0.107, hoursPerInfillCM3: 0.037, setupHours: 0.2 };
 const discounts = [[10, 0.15], [5, 0.10], [2, 0.05]];   /* vanaf aantal, korting */
-const maxSizeMM = [325, 325, 320];  /* Bambu Lab H2D met één nozzle, van groot naar klein */
+const maxSizeMM = [325, 325, 320];  /* Bambu Lab H2D met één nozzle */
 const mailAddress = "creatieftechniek@hotmail.com";
 
 const $ = id => document.getElementById(id);
@@ -405,6 +406,12 @@ function hoursFor(m, mat) {
     return t.setupHours + (walls * t.hoursPerWallCM3 + infill * t.hoursPerInfillCM3) * materialPricing[mat].timeFactor;
 }
 
+/* In hoeveel delen past het model op de printer? Kiest de gunstigste stand. */
+function partsFor([x, y, z]) {
+    const count = size => size.reduce((n, side, i) => n * Math.max(1, Math.ceil((side - 0.01) / maxSizeMM[i])), 1);
+    return Math.min(count([x, y, z]), count([x, z, y]), count([z, y, x]));   /* de eerste twee grenzen zijn gelijk */
+}
+
 $("fileInput").addEventListener("change", e => openFile(e.target.files[0]));
 $("dropzone").addEventListener("dragover", e => { e.preventDefault(); $("dropzone").classList.add("over"); });
 $("dropzone").addEventListener("dragleave", () => $("dropzone").classList.remove("over"));
@@ -433,14 +440,13 @@ function update() {
     const discount = (discounts.find(d => qty >= d[0]) || [0, 0])[1];
     const final = total * (1 - discount);
     const size = model.size.map(n => num(n, n < 10 ? 1 : 0)).join(" × ") + " mm";
-    const sides = [...model.size].sort((a, b) => b - a);   /* het model mag gedraaid worden */
-    const tooBig = sides.some((n, i) => n > maxSizeMM[i]);
+    const parts = partsFor(model.size);
 
     let html = `Richtprijs${qty > 1 ? ` voor ${qty} stuks` : ""}<div class="price">${euro(final)}</div>`;
     if (discount) html += `<span class="old-price">${euro(total)}</span> <span class="discount">${Math.round(discount * 100)}% korting</span><br>`;
     html += `<span class="hint">Afmetingen: ${size}<br>Volume: ${num(model.cm3, 1)} cm³<br>Geschatte printtijd: ${timeText}</span>`;
-    if (tooBig) html += `<div class="warning">Dit model is te groot om in één stuk te printen (maximaal ongeveer 32 cm per zijde). Vraag een offerte aan, dan kijken we of het in delen kan.</div>`;
-    if (sides[0] < 5) html += `<div class="warning">Dit model is erg klein. Klopt de maat? Het bestand moet in millimeters zijn.</div>`;
+    if (parts > 1) html += `<div class="parts"><strong>Groot model? Geen probleem.</strong> We printen dit in ongeveer ${parts} delen. Hoe we het opdelen en in elkaar zetten, en wat dat kost, bespreken we in de offerte.</div>`;
+    if (Math.max(...model.size) < 5) html += `<div class="warning">Dit model is erg klein. Klopt de maat? Het bestand moet in millimeters zijn.</div>`;
     $("output").innerHTML = html;
 
     const body = [
@@ -449,6 +455,7 @@ function update() {
         `Bestand: ${model.name}`,
         `Afmetingen: ${size}`,
         `Volume: ${num(model.cm3, 1)} cm³`,
+        ...(parts > 1 ? [`Printen in delen: ongeveer ${parts}`] : []),
         `Geschatte printtijd: ${timeText}`,
         `Materiaal: ${mat}`,
         `Kleur: ${$("color").value}`,
