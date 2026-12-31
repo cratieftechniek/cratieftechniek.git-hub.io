@@ -33,7 +33,7 @@ details{margin-bottom:15px}details p{margin:10px 0 0}
 .lijst:focus-visible{outline:3px solid var(--accent)}
 html{scroll-behavior:smooth}
 .hero{position:relative;height:96vh;min-height:660px;overflow:hidden;background:#050201}
-.scene{position:absolute;left:50%;top:30%;transform:translate(-50%,-30%);width:max(100vw,144vh,960px);aspect-ratio:1536/1024;background:url(achtergrond.jpg) center/100% 100%;touch-action:pan-y}
+.scene{position:absolute;left:0;top:30%;transform:translateY(-30%);width:max(100vw,144vh,960px);aspect-ratio:1536/1024;background:url(achtergrond.jpg) center/100% 100%;touch-action:pan-y}
 /* podiumlift: de lijst zakt door het podium */
 .stand{position:absolute;left:23.5%;width:34.5%;bottom:20.6%;aspect-ratio:1000/720;clip-path:polygon(-20% -60%,120% -60%,120% 95%,-20% 100%)}
 .lift{position:absolute;inset:0;transform:perspective(1100px) rotateY(13deg) rotateZ(-.8deg)}
@@ -42,14 +42,14 @@ html{scroll-behavior:smooth}
 .foto b{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 9px;background:linear-gradient(transparent,rgba(0,0,0,.9));font-size:17px;line-height:1.3}
 .foto b i{display:block;font-style:normal;color:var(--accent);font-size:15px}
 /* lier met hendel: 36 standen in een plaat van 6 x 6 */
-.lier{position:absolute;left:6.25%;top:59.6%;height:23.44%;aspect-ratio:1;transform:translate(-50%,-50%);cursor:grab;touch-action:none;border:0;padding:0;background:url(metaal/hendel.webp) 0 0/600% 600%;-webkit-tap-highlight-color:transparent;z-index:6}
+.lier{position:absolute;left:6.25%;top:59.6%;height:23.44%;aspect-ratio:1;transform:translate(-50%,-50%);cursor:grab;touch-action:none;border:0;padding:0;background:url(metaal/hendel.webp?2) 0 0/600% 600%;-webkit-tap-highlight-color:transparent;z-index:6}
 .lier:active{cursor:grabbing}.lier:focus-visible{outline:3px solid var(--accent)}
 .tip{position:absolute;left:2.6%;top:71.5%;width:9.5%;color:var(--accent);font-weight:bold;font-size:15px;line-height:1.25;text-align:center;text-shadow:0 1px 4px #000,0 0 8px #000;transition:opacity .5s;pointer-events:none}.bediend .tip{opacity:0}
 /* licht */
 .gloei{position:absolute;left:12.6%;top:9%;width:19%;aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;z-index:6;padding:0;background:radial-gradient(circle,rgba(255,225,150,.95) 0,rgba(255,170,60,.55) 22%,rgba(255,120,20,.18) 50%,transparent 70%);opacity:0;transition:opacity .25s;mix-blend-mode:screen}
 .gloei.aan{opacity:1}.gloei:focus-visible{outline:3px solid var(--accent);opacity:.6}
 #vonk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
-.content{position:absolute;right:5.5%;top:35%;width:380px;z-index:7}
+.content{position:absolute;right:5.5%;top:35%;width:min(380px,31vw);max-height:calc(65% - 14px);overflow:auto;z-index:7}
 .email-link{color:#4da3ff;font-weight:bold;font-size:18px}
 /* roestige wand */
 .wand{position:relative;background:#3a1c0b url(metaal/wand.jpg) top center/1440px auto;border-top:3px solid #8a5a37;box-shadow:0 -14px 30px #000,inset 0 50px 60px -40px rgba(0,0,0,.9)}
@@ -65,7 +65,7 @@ h2{margin:0;font-size:0}h2:not(:first-child){margin-top:70px}
 .greep{position:absolute;top:0;bottom:0;left:var(--s,50%);width:6px;margin-left:-3px;background:linear-gradient(90deg,#5b3a24,#d8ab82,#4a2c19);box-shadow:0 0 10px #000}
 .greep::after{content:"◀ ▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-size:15px;color:#2a1002;background:radial-gradient(circle at 38% 28%,#ffd9a8,#e07a26 50%,#8f3a08);border:4px solid #1c1714;box-sizing:border-box;box-shadow:0 4px 10px #000}
 .schuif input{position:absolute;opacity:0;pointer-events:none;inset:auto 0 0}.schuif:focus-within .greep{outline:3px solid var(--accent)}
-.werk .content,.twee .content{position:static;width:auto;padding:22px 24px}.wand p{margin:0 0 14px}.wand p:last-child{margin:0}
+.werk .content,.twee .content{position:static;max-height:none;width:auto;padding:22px 24px}.wand p{margin:0 0 14px}.wand p:last-child{margin:0}
 .project{display:grid;grid-template-columns:1.1fr 1fr;gap:34px;align-items:center;margin-bottom:34px}
 .project:nth-child(even) .lijst{order:2}
 .strook{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -91,13 +91,23 @@ h2{margin:0;font-size:0}h2:not(:first-child){margin-top:70px}
 .plaat{display:flex;align-items:center;justify-content:center;aspect-ratio:1300/440;background:url(metaal/plaat.webp) center/100% 100%;color:var(--accent);font-weight:bold;font-size:25px;text-shadow:0 2px 3px #000}
 .wand .content a{color:var(--accent);font-weight:bold}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:800px){.quickbar{gap:0;padding:8px 4px;width:calc(100% - 16px);justify-content:space-around}.quickbar img{width:34px;height:34px}.quickbar a{font-size:11px}
-.hero{height:auto;min-height:0;padding-bottom:26px}
+@media(max-width:800px){.quickbar{gap:0;padding:8px 4px;width:calc(100% - 16px);justify-content:space-around}.quickbar img{width:34px;height:34px}.quickbar a{font-size:11px}}
+@media(max-width:359px){.quickbar{padding:8px 0}.quickbar a{font-size:9.5px}.quickbar img{width:30px;height:30px}.wand .letters{height:auto;width:100%}}
+/* smal of staand scherm (telefoon, staande iPad): tekst onder het beeld, hendel altijd in beeld */
+@media(max-width:800px),(max-aspect-ratio:11/10){.hero{height:auto;min-height:0;padding-bottom:26px}
 .scene{position:relative;left:0;top:0;transform:none;width:168vw;margin:54px 0 0}
 .stand{left:21.5%;width:34%}.gleuf{left:22.5%;width:32%}.stand .foto b{font-size:13px;padding:20px 8px 4px}.foto b i{font-size:13px}
 .tip{font-size:13px;width:12%;left:1.5%;top:72%}
-.hero>.content{position:relative;right:auto;top:auto;width:auto;margin:-14px 16px 0;background:rgba(10,5,2,.88)}
-.in{padding:36px 14px 50px}.letters{height:62px}.werk,.twee,.project{display:block}.schuif{margin:0 -8px 18px}.project{margin-bottom:40px}.project .lijst{margin:0 -8px 4px}.naast{padding:18px}.naast h3{font-size:20px}.plaat{font-size:18px;margin:0 -8px 16px}h2:not(:first-child){margin-top:46px}}
+.hero>.content{position:relative;right:auto;top:auto;width:auto;max-height:none;margin:-14px 16px 0;background:rgba(10,5,2,.88)}}
+@media(min-width:801px) and (max-aspect-ratio:11/10){.scene{width:150vw;margin-top:64px}.stand .foto b{font-size:17px}.foto b i,.tip{font-size:15px}}
+@media(max-width:800px){.in{padding:36px 14px 50px}.letters{height:62px}.werk,.twee,.project{display:block}.schuif{margin:0 -8px 18px}.project{margin-bottom:40px}.project .lijst{margin:0 -8px 4px}.naast{padding:18px}.naast h3{font-size:20px}.plaat{font-size:18px;margin:0 -8px 16px}h2:not(:first-child){margin-top:46px}}
+/* liggende telefoon: beeld links, menu en tekst rechts */
+@media(orientation:landscape) and (max-height:500px){.quickbar{left:auto;right:8px;top:6px;transform:none;width:auto;gap:12px;padding:5px 10px}.quickbar img{width:26px;height:26px}.quickbar a{font-size:10px}
+.hero{height:auto;min-height:100vh;padding:0 0 12px}
+.scene{position:absolute;left:0;top:-6vh;transform:none;margin:0;width:172vh;-webkit-mask:linear-gradient(90deg,#000 62%,transparent);mask:linear-gradient(90deg,#000 62%,transparent)}
+.stand{left:23.5%;width:34.5%}.gleuf{left:24.5%;width:32.5%}.stand .foto b{font-size:11px;padding:14px 6px 3px}.foto b i{font-size:11px}
+.tip{font-size:11px;width:11%;left:1%}
+.hero>.content{position:relative;right:auto;top:auto;width:auto;max-height:none;margin:62px 12px 0 104vh;padding:12px 14px;font-size:14px;line-height:1.45;background:rgba(10,5,2,.7)}.hero summary{font-size:16px}.hero details{margin-bottom:8px}}
 </style></head><body>
 <div id="quickbar-container"></div><script>fetch("quickbar.html").then(r=>r.text()).then(h=>{document.getElementById("quickbar-container").innerHTML=h})</script>
 <h1>Creatief Techniek – Creatief technisch maatwerk</h1>
@@ -115,8 +125,8 @@ h2{margin:0;font-size:0}h2:not(:first-child){margin-top:70px}
 <h2><img class="letters" src="metaal/mijn-werk.webp" alt="Mijn werk"></h2><div class="projecten">
 <article class="project"><div class="lijst"><div class="foto"><div class="strook" tabindex="0" aria-label="Foto's van Beelden voor Het Pand der Goden"><figure><img loading="lazy" src="img/klein/pandergoden2.jpg" alt="Speler met het 3D-gemaakte zeilschip in het bos"></figure><figure><img loading="lazy" src="img/klein/pandergoden4.jpg" alt="Roestrood gefacetteerd engelbeeld op een zuil in het bos" style="object-position:50% 30%"></figure><figure><img loading="lazy" src="img/klein/pandergoden3.jpg" alt="Gefacetteerd zwart borstbeeld naast de piano"></figure><figure><img loading="lazy" src="img/klein/pandergoden5.jpg" alt="Een deel van de geprinte beelden naast elkaar"></figure><figure><img loading="lazy" src="img/klein/pandergoden6.jpg" alt="Twee spelers op het toneel tussen de zuilen met beelden"></figure><figure><img loading="lazy" src="img/klein/pandergoden1.jpg" alt="De buitenvoorstelling op Oerol"></figure></div></div><button class="pijl l" aria-label="Vorige foto">❮</button><button class="pijl r" aria-label="Volgende foto">❯</button><div class="punten"><i class="aan"></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <div class="naast"><h3>Beelden voor Het Pand der Goden</h3><p>Muziektheater van Mathieu Wijdeven en Theater Rotterdam, 2026</p><details><summary>Meer info</summary><p>Ik maakte in 3D de beelden op de palen in het decor, zoals een zeilschip, een palmboom, een engel en een borstbeeld. Samen met Mathieu vertaalde ik de verhalen uit de opera naar vorm: van eerste schets tot afgewerkt beeld.</p><p><a href="project-helstone-pand-der-goden.html">Bekijk het hele project →</a></p></details></div></article>
-<article class="project"><div class="lijst"><div class="foto"><div class="strook" tabindex="0" aria-label="Foto's van Gesprek Slavernijverleden"><figure><img loading="lazy" src="img/klein/slavernij3.jpg" alt="Groot zwart gefacetteerd beeld in de buitenlucht" style="object-position:50% 12%"></figure><figure><img loading="lazy" src="img/klein/slavernij6.jpg" alt="3D-model van het beeld met maten"></figure><figure><img loading="lazy" src="img/klein/slavernij1.jpg" alt="Witte gefacetteerde schepen op de werkbank"></figure><figure><img loading="lazy" src="img/klein/slavernij5.jpg" alt="Onderdelen in de werkplaats" style="object-position:50% 60%"></figure><figure><img loading="lazy" src="img/klein/slavernij9.jpg" alt="De installatie op een plein in de stad"></figure></div></div><button class="pijl l" aria-label="Vorige foto">❮</button><button class="pijl r" aria-label="Volgende foto">❯</button><div class="punten"><i class="aan"></i><i></i><i></i><i></i><i></i></div></div>
-<div class="naast"><h3>Gesprek Slavernijverleden</h3><p>Reizende installatie, 2024 en 2025</p><details><summary>Meer info</summary><p>Ik paste bestaande 3D-modellen aan, zodat ze stevig genoeg waren en geprint konden worden. Ook werkte ik de verbindingen tussen objecten en panelen uit en hielp ik bij de opbouw op locatie. De installatie reisde door het land en stond onder andere op Oerol, het Kwaku Festival in Amsterdam, BredaPhoto en het Schouwburgplein in Rotterdam.</p><p><a href="project-slavernijverleden.html">Bekijk het hele project →</a></p></details></div></article>
+<article class="project"><div class="lijst"><div class="foto"><div class="strook" tabindex="0" aria-label="Foto's van Gesprek Slavernijverleden"><figure><img loading="lazy" src="img/klein/slavernij3.jpg" alt="Groot zwart gefacetteerd beeld in de buitenlucht" style="object-position:50% 12%"></figure><figure><img loading="lazy" src="img/klein/slavernij6.jpg" alt="3D-model van het beeld met maten"></figure><figure><img loading="lazy" src="img/klein/slavernij1.jpg" alt="Witte gefacetteerde schepen op de werkbank"></figure><figure><img loading="lazy" src="img/klein/slavernij5.jpg" alt="Onderdelen in de werkplaats" style="object-position:50% 60%"></figure><figure><img loading="lazy" src="img/klein/slavernij9.jpg" alt="De installatie op een plein in de stad"></figure><figure><img loading="lazy" src="img/klein/slavernij12.jpg" alt="Twee gefacetteerde paarden met een staande figuur op de rug"></figure></div></div><button class="pijl l" aria-label="Vorige foto">❮</button><button class="pijl r" aria-label="Volgende foto">❯</button><div class="punten"><i class="aan"></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<div class="naast"><h3>Gesprek Slavernijverleden</h3><p>Reizende installatie, sinds 2024</p><details><summary>Meer info</summary><p>Ik paste bestaande 3D-modellen aan, zodat ze stevig genoeg waren en geprint konden worden. Ook werkte ik de verbindingen tussen objecten en panelen uit en hielp ik bij de opbouw op locatie. De installatie reist door het land en stond onder andere op Oerol, het Kwaku Festival in Amsterdam, BredaPhoto, het Schouwburgplein in Rotterdam en het Karavaan Festivalhart in Alkmaar.</p><p><a href="project-slavernijverleden.html">Bekijk het hele project →</a></p></details></div></article>
 <article class="project"><div class="lijst"><div class="foto"><div class="strook" tabindex="0" aria-label="Foto's van Miniatuurtheater M8: Helstone"><figure><img loading="lazy" src="img/klein/helstone11.jpg" alt="Miniatuurtheater met rode stoeltjes en een filmscherm"></figure><figure><img loading="lazy" src="img/klein/helstone7.jpg" alt="3D-model van een theaterstoeltje"></figure><figure><img loading="lazy" src="img/klein/helstone3.jpg" alt="Het miniatuurtheater in de werkplaats"></figure><figure><img loading="lazy" src="img/klein/helstone5.jpg" alt="Bezoekers kijken met koptelefoon naar binnen"></figure><figure><img loading="lazy" src="img/klein/helstone10.jpg" alt="De installatie tussen de bomen"></figure></div></div><button class="pijl l" aria-label="Vorige foto">❮</button><button class="pijl r" aria-label="Volgende foto">❯</button><div class="punten"><i class="aan"></i><i></i><i></i><i></i><i></i></div></div>
 <div class="naast"><h3>Miniatuurtheater M8: Helstone</h3><p>Installatie van Mathieu Wijdeven, op Oerol en Theaterfestival Boulevard, in Museum Catharijneconvent en in Rotterdam</p><details><summary>Meer info</summary><p>Voor dit miniatuurtheater maakte ik de 3D-geprinte stoeltjes. De zaal is in perspectief opgebouwd, zodat hij dieper lijkt dan hij is. Ook deed ik de montage van de stoeltjes.</p><p><a href="project-miniatuur-theater-m8-helstone.html">Bekijk het hele project →</a></p></details></div></article>
 <article class="project"><div class="lijst"><div class="foto"><div class="strook" tabindex="0" aria-label="Foto's van Muilkorf voor een Cane Corso"><figure><img loading="lazy" src="img/klein/muilkorf2.jpg" alt="Hond met een 3D-geprinte muilkorf op maat" style="object-position:50% 50%"></figure><figure><img loading="lazy" src="img/klein/muilkorf3.jpg" alt="De muilkorf van opzij gezien" style="object-position:50% 40%"></figure><figure><img loading="lazy" src="img/klein/muilkorf1.jpg" alt="De hond met muilkorf in de werkplaats" style="object-position:50% 65%"></figure></div></div><button class="pijl l" aria-label="Vorige foto">❮</button><button class="pijl r" aria-label="Volgende foto">❯</button><div class="punten"><i class="aan"></i><i></i><i></i></div></div>
@@ -127,6 +137,7 @@ h2{margin:0;font-size:0}h2:not(:first-child){margin-top:70px}
 <script>
 (function(){
   const $=s=>document.querySelector(s),hero=$('.hero'),scene=$('.scene'),stand=$('.stand'),lift=$('.lift'),lier=$('.lier'),fotos=[...document.querySelectorAll('.stand .foto a')],n=fotos.length;
+  const smal=matchMedia('(max-width:800px) and (min-height:501px),(max-aspect-ratio:11/10)');
   const rustig=matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');
   /* t telt halve rondes van de lift: even = boven, oneven = onder het podium. Onderin wisselt het werk. */
@@ -144,7 +155,7 @@ h2{margin:0;font-size:0}h2:not(:first-child){margin-top:70px}
   const c=$('#vonk'),x=c.getContext('2d');let v=[],loopt=false,oud=0;
   function maat(){const d=Math.min(devicePixelRatio||1,2);c.width=c.clientWidth*d;c.height=c.clientHeight*d;x.setTransform(d,0,0,d,0,0)}
   addEventListener('resize',maat);maat();
-  function spat(k){const W=c.clientWidth,H=c.clientHeight;for(let i=0;i<k;i++){const l=Math.random()<.5;v.push({x:W*(l?.255:.555)+(innerWidth<=800?-W*.035*(l?1:.3):0),y:H*.79,vx:(l?-1:1)*(Math.random()*2.4),vy:-1.5-Math.random()*4,l:1})}}
+  function spat(k){const W=c.clientWidth,H=c.clientHeight;for(let i=0;i<k;i++){const l=Math.random()<.5;v.push({x:W*(l?.255:.555)+(smal.matches?-W*.035*(l?1:.3):0),y:H*.79,vx:(l?-1:1)*(Math.random()*2.4),vy:-1.5-Math.random()*4,l:1})}}
   function start_lus(){if(!loopt){loopt=true;oud=performance.now();requestAnimationFrame(lus)}}
   function lus(nu){
     const dt=Math.min(40,nu-oud)/1000;oud=nu;
