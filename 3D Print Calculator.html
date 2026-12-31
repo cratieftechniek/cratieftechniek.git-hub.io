@@ -100,7 +100,10 @@ h1, h2 {
 }
 
 /* Inputs */
-input, select {
+input, select, textarea {
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 16px;
     width: 100%;
     padding: 10px;
     margin-top: 6px;
@@ -133,11 +136,11 @@ select option {
     -webkit-background-clip: text;
     color: transparent !important;
     font-weight: bold;
-    pointer-events: none;
 }
 
 /* Button */
 .btn {
+    box-sizing: border-box;
     margin-top: 20px;
     display: block;
     width: 100%;
@@ -153,27 +156,54 @@ select option {
 /* Viewer – bijna wit */
 #viewer-container {
     width: 100%;
-    height: 500px;
-    min-height: 300px;
+    height: 420px;
     border-radius: 10px;
     background: #f2f2f2;
     border: 1px solid rgba(0,0,0,0.15);
+    box-sizing: border-box;
+    overflow: hidden;
 }
 
-.price {
-    font-size: 1.6rem;
-    font-weight: bold;
-    color: var(--accent);
-}
+.field { margin-top: 16px; }
+.hint { font-size: 0.9rem; color: #ccc; margin: 6px 0 0; line-height: 1.4; }
+.card h2 { margin-top: 0; }
 
-.old-price {
-    text-decoration: line-through;
-    color: red;
+/* Bestand kiezen */
+#fileInput { position: absolute; width: 1px; height: 1px; padding: 0; opacity: 0; }
+.dropzone {
+    display: block;
+    padding: 24px 16px;
+    border: 2px dashed var(--accent);
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    overflow-wrap: anywhere;
 }
+.dropzone strong { color: var(--accent); font-size: 1.15rem; }
+.dropzone.over, .dropzone:hover, #fileInput:focus-visible + .dropzone { background: rgba(245,208,138,0.14); }
 
-.discount {
-    color: red;
-    font-weight: bold;
+/* Twee kolommen op een breed scherm */
+.columns { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.columns > * { min-width: 0; }
+
+/* Richtprijs */
+.price-box {
+    margin-top: 20px;
+    padding: 16px;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: rgba(245,208,138,0.08);
+    line-height: 1.5;
+}
+.price { font-size: 2.2rem; font-weight: bold; color: var(--accent); line-height: 1.2; }
+.old-price { text-decoration: line-through; color: #bbb; }
+.discount { color: var(--accent); font-weight: bold; }
+.warning { color: #ffb48a; margin-top: 8px; }
+[hidden] { display: none !important; }
+
+@media (max-width: 800px) {
+    .columns { grid-template-columns: 1fr; gap: 20px; }
+    #viewer-container { height: 300px; }
 }
 
 @media (max-width: 600px) {
@@ -214,233 +244,292 @@ fetch("quickbar.html")
 <div class="wrapper">
 
 <h1>3D Print Calculator</h1>
+<p>Kies je 3D-bestand en je ziet direct een richtprijs. Daarna kun je een offerte aanvragen voor de exacte prijs.</p>
 
 <div class="card">
-    <h2>Offerte Instellingen</h2>
+    <h2>1. Bekijk je richtprijs</h2>
+    <div class="columns">
+        <div>
+            <input id="fileInput" type="file" accept=".stl">
+            <label for="fileInput" class="dropzone" id="dropzone">
+                <strong>Kies je STL-bestand</strong><br>
+                <span id="fileName">of sleep het hierheen</span>
+            </label>
 
-    <label>Upload STL bestand</label>
-    <input id="fileInput" type="file" accept=".stl">
-    <div id="fileName"></div>
+            <div class="price-box" id="output" aria-live="polite">Hier verschijnt je richtprijs.</div>
 
-    <label>Materiaal</label>
-    <select id="material"></select>
+            <div class="field">
+                <label for="material">Materiaal</label>
+                <select id="material"></select>
+                <p class="hint" id="materialHint"></p>
+            </div>
 
-    <label>Kleur</label>
-    <select id="color">
-        <option value="Zwart">Zwart</option>
-        <option disabled class="rainbow-option">Andere kleuren op aanvraag</option>
-    </select>
-
-    <label>Aantal</label>
-    <input id="quantity" type="number" min="1" value="1">
-
-    <div id="output" style="margin-top:20px;">Upload een STL om de prijs te berekenen.</div>
-
-    <a id="emailButton" class="btn" href="#">Vraag Offerte Aan</a>
+            <div class="field">
+                <label for="quantity">Aantal</label>
+                <input id="quantity" type="number" min="1" step="1" value="1" inputmode="numeric">
+            </div>
+        </div>
+        <div id="viewer-container"></div>
+    </div>
 </div>
 
-<div class="card">
-    <h2>3D Model Viewer</h2>
-    <div id="viewer-container"></div>
+<div class="card" id="quoteCard" hidden>
+    <h2>2. Vraag een offerte aan voor de exacte prijs</h2>
+    <p>De exacte prijs hangt af van onder andere de vulling, de stevigheid en de wanddikte. Weet je iets niet? Laat het dan op advies staan.</p>
+    <div class="columns">
+        <div>
+            <div class="field">
+                <label for="strength">Stevigheid</label>
+                <select id="strength">
+                    <option>Graag advies</option>
+                    <option>Licht (decoratie of model)</option>
+                    <option>Normaal gebruik</option>
+                    <option>Extra stevig (wordt belast)</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="infill">Vulling</label>
+                <select id="infill">
+                    <option>Graag advies</option>
+                    <option>15%</option>
+                    <option>30%</option>
+                    <option>50%</option>
+                    <option>100% (massief)</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="walls">Wanddikte</label>
+                <select id="walls">
+                    <option>Graag advies</option>
+                    <option>Ongeveer 1 mm</option>
+                    <option>Ongeveer 2 mm</option>
+                    <option>Ongeveer 3 mm of meer</option>
+                </select>
+            </div>
+        </div>
+        <div>
+            <div class="field">
+                <label for="color">Kleur</label>
+                <select id="color">
+                    <option value="Zwart">Zwart</option>
+                    <option value="Andere kleur, in overleg" class="rainbow-option">Andere kleur, in overleg</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="notes">Waar is het voor, en zijn er nog wensen?</label>
+                <textarea id="notes" rows="5" maxlength="800"></textarea>
+            </div>
+        </div>
+    </div>
+    <a id="emailButton" class="btn" href="#">Vraag offerte aan</a>
+    <p class="hint">Je mailprogramma opent met alles al ingevuld. <strong>Voeg zelf je STL-bestand nog toe als bijlage.</strong> Opent er niets? Mail dan naar creatieftechniek@hotmail.com.</p>
 </div>
 
 </div>
 
 <script>
-/* --- Kleur --- */
-const colorMap = { "Zwart": 0x777777 }; /* lichtgrijs */
-
-/* --- Prijsinstellingen --- */
-const startPrice = 5.00;
+/* --- Prijsinstellingen: hier pas je de prijzen aan --- */
+const startPrice = 15.00;           /* startkosten per stuk */
+const hourPrice = 3.50;             /* per geschat printuur */
 const materialPricing = {
-    PLA:{pricePerCM3:0.09},
-    PETG:{pricePerCM3:0.12},
-    TPU:{pricePerCM3:0.18}
+    PLA:  { pricePerCM3: 0.09, timeFactor: 1, hint: "Stevig en strak, voor modellen en decoratie. Kan niet goed tegen warmte." },
+    PETG: { pricePerCM3: 0.12, timeFactor: 1, hint: "Taaier dan PLA en beter bestand tegen warmte en vocht." },
+    TPU:  { pricePerCM3: 0.18, timeFactor: 1.5, hint: "Flexibel en stootvast, een beetje als rubber." }
 };
+/* Schatting van de printtijd: wanden van 1,2 mm gaan langzaam, 20% vulling gaat snel.
+   Afgestemd op PrusaSlicer (laag 0,2 mm, 3 wanden). Snellere printer? Verlaag dan de uren. */
+const printTime = { wallCM: 0.12, infill: 0.20, hoursPerWallCM3: 0.107, hoursPerInfillCM3: 0.037, setupHours: 0.2 };
+const discounts = [[10, 0.15], [5, 0.10], [2, 0.05]];   /* vanaf aantal, korting */
+const maxSizeMM = [325, 325, 320];  /* Bambu Lab H2D met één nozzle, van groot naar klein */
+const mailAddress = "creatieftechniek@hotmail.com";
 
-/* --- Elementen --- */
-const fileInput=document.getElementById("fileInput");
-const materialSelect=document.getElementById("material");
-const colorSelect=document.getElementById("color");
-const qtyInput=document.getElementById("quantity");
-const outputDiv=document.getElementById("output");
-const emailButton=document.getElementById("emailButton");
-const fileNameDiv=document.getElementById("fileName");
+const $ = id => document.getElementById(id);
+const euro = n => n.toLocaleString("nl-NL", { style: "currency", currency: "EUR" });
+const num = (n, d) => n.toLocaleString("nl-NL", { minimumFractionDigits: d, maximumFractionDigits: d });
 
-/* Materialen laden */
-for(let m in materialPricing){
-    let o=document.createElement("option");
-    o.value=m;
-    o.textContent=m;
-    materialSelect.appendChild(o);
+for (const m in materialPricing) $("material").add(new Option(m, m));
+
+let model = null;                   /* { name, cm3, cm2, size } van het gekozen bestand */
+let message = "Hier verschijnt je richtprijs.";
+
+/* --- Bestand kiezen --- */
+async function openFile(file) {
+    if (!file) return;
+    model = null;
+    clearViewer();
+    $("fileName").textContent = file.name;
+    try {
+        if (!/\.stl$/i.test(file.name)) throw new Error("geen STL");
+        /* STLLoader leest binaire én tekstbestanden (ASCII) */
+        const geometry = new THREE.STLLoader().parse(await file.arrayBuffer());
+        const cm3 = volumeOf(geometry) / 1000;
+        if (!(cm3 > 0) || !isFinite(cm3)) throw new Error("geen volume");
+        geometry.computeBoundingBox();
+        const size = geometry.boundingBox.getSize(new THREE.Vector3());
+        model = { name: file.name, cm3, cm2: areaOf(geometry) / 100, size: [size.x, size.y, size.z] };
+        showInViewer(geometry);
+    } catch (e) {
+        console.error(e);
+        message = "Dit bestand kan niet gelezen worden. Sla je model opnieuw op als STL en probeer het nog eens.";
+    }
+    update();
 }
 
-let currentVolume=null;
+function volumeOf(geometry) {
+    const p = geometry.getAttribute("position").array;
+    let v = 0;
+    for (let i = 0; i < p.length; i += 9) {
+        v += p[i]   * (p[i+4] * p[i+8] - p[i+5] * p[i+7])
+           - p[i+1] * (p[i+3] * p[i+8] - p[i+5] * p[i+6])
+           + p[i+2] * (p[i+3] * p[i+7] - p[i+4] * p[i+6]);
+    }
+    return Math.abs(v / 6);
+}
 
-/* --- STL upload --- */
-fileInput.addEventListener("change",async(e)=>{
-    const file=e.target.files[0];
-    if(!file)return;
+function areaOf(geometry) {
+    const p = geometry.getAttribute("position").array;
+    let a = 0;
+    for (let i = 0; i < p.length; i += 9) {
+        const ux = p[i+3] - p[i], uy = p[i+4] - p[i+1], uz = p[i+5] - p[i+2];
+        const vx = p[i+6] - p[i], vy = p[i+7] - p[i+1], vz = p[i+8] - p[i+2];
+        a += Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2;
+    }
+    return a;
+}
 
-    fileNameDiv.textContent="Bestand: "+file.name;
+/* Geschatte printtijd in uren voor één stuk */
+function hoursFor(m, mat) {
+    const t = printTime;
+    const walls = Math.min(m.cm3, m.cm2 * t.wallCM);
+    const infill = (m.cm3 - walls) * t.infill;
+    return t.setupHours + (walls * t.hoursPerWallCM3 + infill * t.hoursPerInfillCM3) * materialPricing[mat].timeFactor;
+}
 
-    const buffer=await file.arrayBuffer();
-    currentVolume=parseSTL(buffer);
-
-    loadSTLIntoViewer(buffer,colorSelect.value);
-    updatePrice();
+$("fileInput").addEventListener("change", e => openFile(e.target.files[0]));
+$("dropzone").addEventListener("dragover", e => { e.preventDefault(); $("dropzone").classList.add("over"); });
+$("dropzone").addEventListener("dragleave", () => $("dropzone").classList.remove("over"));
+$("dropzone").addEventListener("drop", e => {
+    e.preventDefault();
+    $("dropzone").classList.remove("over");
+    openFile(e.dataTransfer.files[0]);
 });
+["material", "quantity", "strength", "infill", "walls", "color", "notes"]
+    .forEach(id => $(id).addEventListener("input", update));
 
-/* --- Events --- */
-qtyInput.addEventListener("input",updatePrice);
-materialSelect.addEventListener("change",updatePrice);
-colorSelect.addEventListener("change",()=>{
-    updateViewerColor(colorSelect.value);
-    updatePrice();
-});
+/* --- Richtprijs en offerte --- */
+function update() {
+    const mat = $("material").value;
+    const qty = Number($("quantity").value);
+    const validQty = Number.isInteger(qty) && qty >= 1;
+    $("materialHint").textContent = materialPricing[mat].hint;
+    $("quoteCard").hidden = !model || !validQty;
 
-/* --- Prijsberekening --- */
-function updatePrice(){
-    if(!currentVolume){
-        outputDiv.innerHTML="Upload een STL om prijs te berekenen.";
-        return;
-    }
+    if (!model) { $("output").textContent = message; return; }
+    if (!validQty) { $("output").textContent = "Vul bij aantal een heel getal in van 1 of meer."; return; }
 
-    const cm3=currentVolume/1000;
-    const mat=materialSelect.value;
-    const clr=colorSelect.value;
-    const qty=parseInt(qtyInput.value)||1;
+    const hours = hoursFor(model, mat);
+    const total = (startPrice + model.cm3 * materialPricing[mat].pricePerCM3 + hours * hourPrice) * qty;
+    const timeText = (hours < 1 ? "minder dan 1 uur" : `ongeveer ${Math.round(hours)} uur`) + (qty > 1 ? " per stuk" : "");
+    const discount = (discounts.find(d => qty >= d[0]) || [0, 0])[1];
+    const final = total * (1 - discount);
+    const size = model.size.map(n => num(n, n < 10 ? 1 : 0)).join(" × ") + " mm";
+    const sides = [...model.size].sort((a, b) => b - a);   /* het model mag gedraaid worden */
+    const tooBig = sides.some((n, i) => n > maxSizeMM[i]);
 
-    const base=startPrice + cm3*materialPricing[mat].pricePerCM3;
-    const total=base*qty;
+    let html = `Richtprijs${qty > 1 ? ` voor ${qty} stuks` : ""}<div class="price">${euro(final)}</div>`;
+    if (discount) html += `<span class="old-price">${euro(total)}</span> <span class="discount">${Math.round(discount * 100)}% korting</span><br>`;
+    html += `<span class="hint">Afmetingen: ${size}<br>Volume: ${num(model.cm3, 1)} cm³<br>Geschatte printtijd: ${timeText}</span>`;
+    if (tooBig) html += `<div class="warning">Dit model is te groot om in één stuk te printen (maximaal ongeveer 32 cm per zijde). Vraag een offerte aan, dan kijken we of het in delen kan.</div>`;
+    if (sides[0] < 5) html += `<div class="warning">Dit model is erg klein. Klopt de maat? Het bestand moet in millimeters zijn.</div>`;
+    $("output").innerHTML = html;
 
-    let discount=0;
-    if(qty>=10)discount=0.15;
-    else if(qty>=5)discount=0.10;
-    else if(qty>=2)discount=0.05;
-
-    const final=total*(1-discount);
-
-    let html=`Volume: ${cm3.toFixed(2)} cm³<br>`;
-    if(discount>0){
-        html+=`<span class="old-price">€${total.toFixed(2)}</span>
-        <span class="price">€${final.toFixed(2)}</span>
-        <div class="discount">${discount*100}% korting</div>`;
-    }else{
-        html+=`<div class="price">€${total.toFixed(2)}</div>`;
-    }
-
-    outputDiv.innerHTML=html;
-
-    emailButton.href=
-        `mailto:creatieftechniek@hotmail.com?subject=Offerte 3D Print`+
-        `&body=Beste,%0D%0A%0D%0A`+
-        `Graag ontvang ik een offerte voor:%0D%0A`+
-        `- Materiaal: ${mat}%0D%0A`+
-        `- Kleur: ${clr}%0D%0A`+
-        `- Aantal: ${qty}%0D%0A`+
-        `- Volume: ${cm3.toFixed(2)} cm³%0D%0A%0D%0A`+
-        `- Prijsindicatie: €${final.toFixed(2)}%0D%0A%0D%0A`+
-        `STL-bestand wordt handmatig toegevoegd.`;
+    const body = [
+        "Beste Creatief Techniek,", "",
+        "Graag ontvang ik een offerte voor deze 3D-print:", "",
+        `Bestand: ${model.name}`,
+        `Afmetingen: ${size}`,
+        `Volume: ${num(model.cm3, 1)} cm³`,
+        `Geschatte printtijd: ${timeText}`,
+        `Materiaal: ${mat}`,
+        `Kleur: ${$("color").value}`,
+        `Aantal: ${qty}`,
+        `Stevigheid: ${$("strength").value}`,
+        `Vulling: ${$("infill").value}`,
+        `Wanddikte: ${$("walls").value}`,
+        `Richtprijs op de website: ${euro(final)}`, "",
+        `Toelichting: ${$("notes").value.trim() || "-"}`, "",
+        "LET OP: voeg hier je STL-bestand toe als bijlage.", "",
+        "Met vriendelijke groet,", ""
+    ].join("\r\n");
+    $("emailButton").href = `mailto:${mailAddress}?subject=${encodeURIComponent("Offerte 3D-print: " + model.name)}&body=${encodeURIComponent(body)}`;
 }
 
-/* --- STL parser --- */
-function parseSTL(buffer){
-    const view=new DataView(buffer);
-    const triCount=view.getUint32(80,true);
-    let offset=84;
-    let volume=0;
-
-    function signedVolume(p1,p2,p3){
-        return (p1[0]*(p2[1]*p3[2]-p2[2]*p3[1]) -
-                p1[1]*(p2[0]*p3[2]-p2[2]*p3[0]) +
-                p1[2]*(p2[0]*p3[1]-p2[1]*p3[0]))/6;
-    }
-
-    for(let i=0;i<triCount;i++){
-        offset+=12;
-        let v=[];
-        for(let j=0;j<3;j++){
-            v.push([
-                view.getFloat32(offset,true),
-                view.getFloat32(offset+4,true),
-                view.getFloat32(offset+8,true)
-            ]);
-            offset+=12;
-        }
-        offset+=2;
-        volume+=signedVolume(v[0],v[1],v[2]);
-    }
-    return Math.abs(volume);
-}
-
-/* --- 3D viewer --- */
-let scene=new THREE.Scene();
-scene.background=new THREE.Color(0xf2f2f2);
-
-let camera=new THREE.PerspectiveCamera(60,1,0.1,2000);
-camera.position.set(100,100,100);
-
-let renderer=new THREE.WebGLRenderer({antialias:true});
-const container=document.getElementById("viewer-container");
-
-function initRenderer() {
-    const w = container.clientWidth || 500;
-    const h = container.clientHeight || 400;
-    renderer.setSize(w, h);
+/* --- 3D viewer (de prijs werkt ook als de viewer niet kan starten) --- */
+let viewer = null, mesh = null;
+try {
+    const container = $("viewer-container");
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xf2f2f2);
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 2000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     container.appendChild(renderer.domElement);
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+    const light = new THREE.DirectionalLight(0xffffff, 0.7);
+    light.position.set(0.4, 1, 0.7);
+    camera.add(light);
+    scene.add(camera);
+
+    const resize = () => {
+        const w = container.clientWidth, h = container.clientHeight;
+        if (!w || !h) return;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+    };
+    new ResizeObserver(resize).observe(container);
+    resize();
+    viewer = { scene, camera, controls };
+    (function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+    })();
+} catch (e) {
+    console.error(e);
+    $("viewer-container").hidden = true;
 }
-window.addEventListener("load", initRenderer);
 
-let controls=new THREE.OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;
+function clearViewer() {
+    if (!mesh) return;
+    viewer.scene.remove(mesh);
+    mesh.geometry.dispose();
+    mesh.material.dispose();
+    mesh = null;
+}
 
-scene.add(new THREE.AmbientLight(0xcccccc));
-let light=new THREE.DirectionalLight(0xffffff,1.3);
-light.position.set(100,100,100);
-scene.add(light);
-
-let mesh;
-
-function loadSTLIntoViewer(buffer,colorName){
-    const loader=new THREE.STLLoader();
-    const geometry=loader.parse(buffer);
-
+function showInViewer(geometry) {
+    if (!viewer) return;
     geometry.center();
-
-    if(mesh)scene.remove(mesh);
-
-    mesh=new THREE.Mesh(
-        geometry,
-        new THREE.MeshPhongMaterial({color:colorMap[colorName]})
-    );
-
-    scene.add(mesh);
-
+    geometry.computeVertexNormals();
     geometry.computeBoundingSphere();
-    const radius=geometry.boundingSphere.radius;
-    camera.position.set(radius*2,radius*2,radius*2);
+    mesh = new THREE.Mesh(geometry, new THREE.MeshPhongMaterial({ color: 0x777777, side: THREE.DoubleSide }));
+    mesh.rotation.x = -Math.PI / 2;   /* in STL-bestanden wijst Z omhoog */
+    viewer.scene.add(mesh);
+
+    /* camera zo ver weg dat het hele model past, ook op een smal scherm */
+    const r = geometry.boundingSphere.radius, c = viewer.camera;
+    const d = r / Math.sin(c.fov * Math.PI / 360) / Math.min(1, c.aspect) * 1.1;
+    c.near = d / 100;
+    c.far = d * 20;
+    c.position.set(0.55, 0.5, 0.67).setLength(d);
+    c.updateProjectionMatrix();
+    viewer.controls.target.set(0, 0, 0);
 }
 
-function updateViewerColor(colorName){
-    if(mesh)mesh.material.color.setHex(colorMap[colorName]);
-}
-
-/* Resize-fix */
-window.addEventListener("resize", () => {
-    const w = container.clientWidth || 500;
-    const h = container.clientHeight || 400;
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-    renderer.setSize(w, h);
-});
-
-function animate(){
-    requestAnimationFrame(animate);
-    controls.update();
-    renderer.render(scene,camera);
-}
-animate();
+update();
 </script>
 
 </body>
